@@ -3,7 +3,13 @@ import './styles/themes.css';
 import './styles/reader.css';
 import './styles/chrome.css';
 
-import { getLastDocument, getPreferences, openDocument } from './api';
+import {
+  getLastDocument,
+  getPreferences,
+  isTauriEnvironment,
+  openDocument,
+  openDocumentContent,
+} from './api';
 import { MarkbooksApp } from './reader/chrome';
 
 async function bootstrap(): Promise<void> {
@@ -12,6 +18,19 @@ async function bootstrap(): Promise<void> {
 
   const prefs = await getPreferences();
   const app = new MarkbooksApp(rootEl, prefs);
+
+  if (!isTauriEnvironment() && new URLSearchParams(window.location.search).get('demo') === '1') {
+    try {
+      const res = await fetch('/samples/demo.pmd');
+      if (res.ok) {
+        const doc = await openDocumentContent(await res.text(), 'demo.pmd');
+        app.loadDocument(doc);
+        return;
+      }
+    } catch {
+      // Fall through to welcome screen
+    }
+  }
 
   try {
     const lastPath = await getLastDocument();

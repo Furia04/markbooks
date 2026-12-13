@@ -7,6 +7,12 @@
 > **EN:** Markbooks is an **independent, community-built open-source project** created as a book-reading companion for `.pmd` (Portable Markdown) and `.md` files. There is **no affiliation, endorsement, or relationship** between the author of Markbooks and the creators/developers of the Portable Markdown specification.  
 > **ES:** Markbooks es un **proyecto open-source independiente de la comunidad**, creado como lector estilo libro complementario para archivos `.pmd` (Portable Markdown) y `.md`. **No existe afiliación, aval ni relación alguna** entre el autor de Markbooks y los creadores/desarrolladores de la especificación Portable Markdown.
 
+![Markbooks — Sepia Notebook two-page spread](docs/screenshots/sepia-spread.png)
+
+| No Blue Light (Amber Night) | Fullscreen B&W (E-Ink) |
+| :---: | :---: |
+| ![Markbooks — No Blue Light theme](docs/screenshots/no-blue-light.png) | ![Markbooks — Fullscreen B&W E-Ink theme](docs/screenshots/eink-bw.png) |
+
 ---
 
 ## English
