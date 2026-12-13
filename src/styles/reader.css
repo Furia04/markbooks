@@ -1,0 +1,352 @@
+/* Book Typography, Two-Page Spread & Continuous Scroll Layout */
+
+:root {
+  --reader-font-family: 'Literata Variable', 'Literata', Georgia, 'Times New Roman', serif;
+  --reader-mono-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  --reader-font-size: 19px;
+  --reader-line-height: 1.7;
+  --reader-margin-x: clamp(1.25rem, 6vw, 5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--reader-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Reader Viewport Container */
+.reader-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Scroll Mode (Android default, Desktop toggleable) */
+.reader-viewport.mode-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: 3.5rem var(--reader-margin-x) 4.5rem;
+}
+
+.reader-viewport.mode-scroll .reader-content {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+/* Two-Page Spread Mode (Desktop default: 50% / 50% open-book columns) */
+.reader-viewport.mode-spread {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 2.75rem var(--reader-margin-x) 2.5rem;
+}
+
+.reader-viewport.mode-spread .spread-track {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.reader-viewport.mode-spread .reader-content {
+  height: 100%;
+  column-fill: auto;
+  /* Two columns per viewport spread */
+  column-count: 2;
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  column-width: calc((100% - clamp(2.5rem, 6vw, 5.5rem)) / 2);
+  width: 100%;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-theme='eink-bw'] .reader-viewport.mode-spread .reader-content {
+  transition: none;
+}
+
+/* Central Spine Shadow for Two-Page Spread */
+.spread-spine {
+  display: none;
+}
+
+.reader-viewport.mode-spread .spread-spine {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 48px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--spine-shadow) 48%,
+    rgba(0, 0, 0, 0.02) 50%,
+    var(--spine-shadow) 52%,
+    transparent 100%
+  );
+}
+
+[data-theme='eink-bw'] .spread-spine {
+  display: none !important;
+}
+
+/* Page-turn click zones on left/right edges in spread mode */
+.spread-nav-zone {
+  display: none;
+}
+
+.reader-viewport.mode-spread .spread-nav-zone {
+  display: block;
+  position: absolute;
+  top: 3rem;
+  bottom: 2.5rem;
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  z-index: 4;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.spread-nav-zone.prev {
+  left: 0;
+}
+
+.spread-nav-zone.next {
+  right: 0;
+}
+
+/* Book Typography inside .reader-content */
+.reader-content {
+  font-family: var(--reader-font-family);
+  font-size: var(--reader-font-size);
+  line-height: var(--reader-line-height);
+  color: var(--ink-primary);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'onum' 1;
+}
+
+.reader-content h1,
+.reader-content h2,
+.reader-content h3,
+.reader-content h4 {
+  text-align: left;
+  hyphens: none;
+  line-height: 1.28;
+  font-weight: 650;
+  color: var(--ink-primary);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.reader-content h1 {
+  font-size: 1.85em;
+  margin: 0 0 0.85em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.reader-content h2 {
+  font-size: 1.4em;
+  margin: 1.5em 0 0.6em;
+}
+
+.reader-content h3 {
+  font-size: 1.18em;
+  margin: 1.3em 0 0.45em;
+}
+
+.reader-content h4 {
+  font-size: 1.04em;
+  margin: 1.1em 0 0.35em;
+  color: var(--ink-muted);
+}
+
+.reader-content p {
+  margin: 0 0 0.95em;
+  orphans: 2;
+  widows: 2;
+}
+
+.reader-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.25em 0 0.25em 1.15em;
+  border-left: 2px solid var(--border-accent);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.reader-content ul,
+.reader-content ol {
+  margin: 0.8em 0 1em;
+  padding-left: 1.5em;
+}
+
+.reader-content li {
+  margin-bottom: 0.35em;
+}
+
+.reader-content pre,
+.reader-content code {
+  font-family: var(--reader-mono-family);
+  font-size: 0.86em;
+  hyphens: none;
+  text-align: left;
+}
+
+.reader-content pre {
+  margin: 1.1em 0;
+  padding: 0.85em 1em;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.48;
+  break-inside: avoid;
+}
+
+.reader-content :not(pre) > code {
+  padding: 0.1em 0.32em;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+}
+
+.reader-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.9em;
+  text-align: left;
+  break-inside: avoid;
+}
+
+.reader-content th,
+.reader-content td {
+  padding: 0.45em 0.65em;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.reader-content th {
+  font-weight: 600;
+  border-bottom-width: 2px;
+}
+
+.reader-content hr {
+  border: none;
+  border-top: 1px solid var(--border-accent);
+  margin: 1.8em auto;
+  width: 38%;
+}
+
+.reader-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2em auto;
+  border-radius: 3px;
+  break-inside: avoid;
+}
+
+.reader-content a {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-accent);
+  text-underline-offset: 2px;
+}
+
+/* Book Header Banner (rendered above body when title/author present) */
+.book-frontmatter {
+  margin-bottom: 2em;
+  padding-bottom: 1.2em;
+  border-bottom: 1px solid var(--border-accent);
+  text-align: left;
+  break-inside: avoid;
+}
+
+.book-frontmatter-title {
+  font-size: 2.05em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.25em;
+}
+
+.book-frontmatter-author {
+  font-size: 1em;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Highlights inside text */
+mark.mb-highlight {
+  color: inherit;
+  padding: 0.05em 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+mark.mb-highlight[data-color='amber'] {
+  background-color: var(--hl-amber);
+}
+
+mark.mb-highlight[data-color='sage'] {
+  background-color: var(--hl-sage);
+}
+
+mark.mb-highlight[data-color='rose'] {
+  background-color: var(--hl-rose);
+}
+
+[data-theme='eink-bw'] mark.mb-highlight {
+  background-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+[data-theme='eink-bw'] mark.mb-highlight[data-color='sage'] {
+  text-decoration-style: dashed;
+}
+
+[data-theme='eink-bw'] mark.mb-highlight[data-color='rose'] {
+  text-decoration-style: double;
+}

@@ -1,0 +1,170 @@
+/* Cuaderno de Papel — 5 Visual Themes & Tactile Paper Surface */
+
+:root,
+[data-theme='sepia'] {
+  --bg-page: #f4ecd8;
+  --bg-surface: #ebe0c6;
+  --bg-surface-hover: #e3d5b5;
+  --ink-primary: #3b2f23;
+  --ink-muted: #7a6855;
+  --border-accent: #c7b596;
+  --spine-shadow: rgba(60, 42, 20, 0.09);
+  --btn-shadow: 0 2px 0 #c7b596;
+  --panel-shadow: 0 8px 24px rgba(59, 47, 35, 0.14);
+  --grain-opacity: 0.032;
+
+  --hl-amber: rgba(232, 179, 73, 0.34);
+  --hl-sage: rgba(126, 168, 128, 0.32);
+  --hl-rose: rgba(212, 124, 132, 0.32);
+  --hl-amber-solid: #e8b349;
+  --hl-sage-solid: #7ea880;
+  --hl-rose-solid: #d47c84;
+}
+
+[data-theme='light'] {
+  --bg-page: #faf9f5;
+  --bg-surface: #f0eee6;
+  --bg-surface-hover: #e6e3d8;
+  --ink-primary: #1f1e1c;
+  --ink-muted: #6b6860;
+  --border-accent: #d8d4c8;
+  --spine-shadow: rgba(31, 30, 28, 0.06);
+  --btn-shadow: 0 2px 0 #d8d4c8;
+  --panel-shadow: 0 8px 24px rgba(31, 30, 28, 0.1);
+  --grain-opacity: 0.025;
+
+  --hl-amber: rgba(240, 190, 75, 0.35);
+  --hl-sage: rgba(120, 172, 128, 0.3);
+  --hl-rose: rgba(220, 125, 135, 0.3);
+  --hl-amber-solid: #f0be4b;
+  --hl-sage-solid: #78ac80;
+  --hl-rose-solid: #dc7d87;
+}
+
+[data-theme='dark'] {
+  --bg-page: #1e1d1b;
+  --bg-surface: #282623;
+  --bg-surface-hover: #33302c;
+  --ink-primary: #e6e0d4;
+  --ink-muted: #9c9486;
+  --border-accent: #3e3a34;
+  --spine-shadow: rgba(0, 0, 0, 0.28);
+  --btn-shadow: 0 2px 0 #121110;
+  --panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --grain-opacity: 0;
+
+  --hl-amber: rgba(214, 158, 58, 0.28);
+  --hl-sage: rgba(112, 158, 118, 0.26);
+  --hl-rose: rgba(196, 108, 118, 0.28);
+  --hl-amber-solid: #d69e3a;
+  --hl-sage-solid: #709e76;
+  --hl-rose-solid: #c46c76;
+}
+
+[data-theme='no-blue'] {
+  --bg-page: #1a1208;
+  --bg-surface: #261a0c;
+  --bg-surface-hover: #322311;
+  --ink-primary: #e8b878;
+  --ink-muted: #a67d4b;
+  --border-accent: #4a3318;
+  --spine-shadow: rgba(0, 0, 0, 0.35);
+  --btn-shadow: 0 2px 0 #0e0903;
+  --panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --grain-opacity: 0;
+
+  --hl-amber: rgba(232, 160, 56, 0.28);
+  --hl-sage: rgba(196, 148, 72, 0.24);
+  --hl-rose: rgba(212, 118, 64, 0.28);
+  --hl-amber-solid: #e8a038;
+  --hl-sage-solid: #c49448;
+  --hl-rose-solid: #d47640;
+}
+
+[data-theme='eink-bw'] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f2f2f2;
+  --ink-primary: #000000;
+  --ink-muted: #333333;
+  --border-accent: #000000;
+  --spine-shadow: transparent;
+  --btn-shadow: none;
+  --panel-shadow: none;
+  --grain-opacity: 0;
+
+  --hl-amber: transparent;
+  --hl-sage: transparent;
+  --hl-rose: transparent;
+  --hl-amber-solid: #000000;
+  --hl-sage-solid: #333333;
+  --hl-rose-solid: #666666;
+}
+
+/* Subtle SVG procedural paper grain overlay for Sepia & Light */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+[data-theme='eink-bw'] .paper-grain {
+  display: none;
+}
+
+/* Tactile cut-paper button */
+.paper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 4px;
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+
+.paper-btn:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.paper-btn:active,
+.paper-btn.is-active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.paper-btn.is-active {
+  border-color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.paper-btn-icon {
+  padding: 0.38rem 0.52rem;
+  min-width: 2rem;
+}
+
+[data-theme='eink-bw'] .paper-btn {
+  box-shadow: none;
+  transition: none;
+  border-radius: 0;
+}
+
+[data-theme='eink-bw'] .paper-btn:active {
+  transform: none;
+  background-color: #000000;
+  color: #ffffff;
+}

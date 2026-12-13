@@ -1,0 +1,47 @@
+---
+title: The Art of Quiet Reading
+author: Clara Vance
+language: en
+---
+
+# Chapter I: Paper and Ink
+
+Long before glowing glass rectangles demanded our attention with endless notifications, a book offered a different contract: a finite, quiet surface designed for sustained thought.
+
+> "To read well is to inhabit another mind without hurry, letting each sentence settle like ink into cotton rag."
+
+## 1. Reflowable Typography
+
+Unlike rigid page-locked documents, **Portable Markdown (`.pmd`)** separates meaning from screen geometry. Whether you are reading on a wide desktop monitor in a two-page spread or on a phone in continuous scroll, the measure remains comfortable, hyphenation stays natural, and your place in the book is preserved by structural block anchors.
+
+### Key Principles
+
+- **Generous margins** keep line lengths between 58 and 72 characters.
+- **Warm paper tones** reduce glare during long evening sessions.
+- **Tactile controls** stay out of the way until you reach for them.
+
+# Chapter II: Marginalia and Memory
+
+A notebook comes alive when the reader talks back to it. Highlighting a passage in soft amber, sage, or rose ink—and jotting a brief margin note—turns passive reading into an active dialogue.
+
+| Theme | Best For | Contrast |
+| :--- | :--- | :--- |
+| Sepia Notebook | Daytime & long sessions | Warm & balanced |
+| Light Paper | Bright rooms | Crisp editorial |
+| Dark Charcoal | Evening reading | Soft ivory on dark |
+| No Blue Light | Late-night wind-down | Pure amber palette |
+| Fullscreen B&W | Distraction-free focus | Pure monochrome |
+
+## 2. Structured Code & Technical Prose
+
+Even technical books deserve careful typesetting. Inline references like `data-block-id="b-0"` or fenced blocks remain legible without breaking the rhythm of the surrounding prose:
+
+```rust
+pub fn anchor_block(index: usize) -> String {
+    format!("b-{}", index)
+}
+```
+
+# Chapter III: Turning the Page
+
+Close the toolbar, pick your preferred reading mode, and let the text breathe. Every highlight and every page turn is saved locally, ready whenever you return.
