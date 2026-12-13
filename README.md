@@ -33,6 +33,11 @@ PDFs lock text into rigid pages that are awkward to read across different screen
 - **Core:** Rust, Tauri v2, `pulldown-cmark`, `ammonia`, `rusqlite` (bundled), `sha2`
 - **Frontend:** Vite, TypeScript, Vanilla CSS, `@fontsource-variable/literata`
 
+### Download
+Pre-built Windows installers (~3.5 MB) are available on the [Releases page (v0.1.0)](https://github.com/Furia04/markbooks/releases/tag/v0.1.0):
+- `Markbooks_0.1.0_x64-setup.exe` (3.50 MiB)
+- `Markbooks_0.1.0_x64_en-US.msi` (5.13 MiB)
+
 ### Quick Start
 
 ```bash
@@ -76,6 +81,11 @@ Los PDFs fijan el texto en páginas rígidas incómodas de leer en pantallas chi
   5. **Pantalla completa Blanco y Negro (E-Ink)** — fullscreen sin distracciones en blanco y negro puro.
 - **Índice desplegable (TOC):** Generado automáticamente desde los títulos del Markdown (`h1`–`h4`).
 - **Subrayados, Anotaciones y Progreso guardado:** Base de datos SQLite local (`rusqlite` bundled) indexada por hash SHA-256 del documento para retomar siempre donde dejaste y conservar tus notas aunque cambies el tamaño de fuente.
+
+### Descarga
+Los instaladores compilados para Windows (~3.5 MB) están disponibles en [Releases (v0.1.0)](https://github.com/Furia04/markbooks/releases/tag/v0.1.0):
+- `Markbooks_0.1.0_x64-setup.exe` (3.50 MiB)
+- `Markbooks_0.1.0_x64_en-US.msi` (5.13 MiB)
 
 ### Cómo probarlo
 
